@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safe Paws Foundation | Mbrojtja e Kafshëve</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-dark: #0a1a14;
+            --accent-gold: #d4af37;
+            --soft-gold: #f1e5ac;
+            --text-gray: #b0b0b0;
+            --glass: rgba(255, 255, 255, 0.03);
+            --card-bg: rgba(255, 255, 255, 0.05);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background-color: var(--bg-dark);
+            color: #fff;
+            overflow-x: hidden;
+            cursor: url('https://cdn-icons-png.flaticon.com/32/1077/1077558.png'), auto;
+        }
+
+        .bg-glow {
+            position: fixed;
+            width: 100vw;
+            height: 100vh;
+            background: radial-gradient(circle at 50% 50%, rgba(20, 40, 30, 1) 0%, var(--bg-dark) 100%);
+            z-index: -2;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 26, 20, 0.8);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            color: var(--accent-gold);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .nav-links { display: flex; gap: 30px; }
+        .nav-links a {
+            text-decoration: none;
+            color: #fff;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent-gold); }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 0 10%;
+            background: url('https://images.unsplash.com/photo-1450778869180-41d0601e046e?q=80&w=2000') center/cover no-repeat;
+            position: relative;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(to right, var(--bg-dark) 30%, transparent 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 5rem;
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .hero h1 span { color: var(--accent-gold); }
+
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            padding: 60px 10%;
+            background: var(--card-bg);
+            text-align: center;
+            border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .stat-item h2 { font-size: 3rem; color: var(--accent-gold); }
+        .stat-item p { color: var(--text-gray); text-transform: uppercase; font-size: 0.8rem; }
+
+        .section-padding { padding: 100px 10%; }
+        .title-center { text-align: center; margin-bottom: 60px; }
+        .title-center h2 { font-family: 'Playfair Display', serif; font-size: 3rem; color: var(--accent-gold); }
+
+        .pet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .pet-card {
+            background: var(--card-bg);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: 0.4s;
+        }
+
+        .pet-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-gold);
+        }
+
+        .pet-img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+
+        .pet-info { padding: 25px; }
+        .pet-info h3 { font-size: 1.5rem; margin-bottom: 5px; }
+        .pet-tag {
+            display: inline-block;
+            background: rgba(212, 175, 55, 0.2);
+            color: var(--accent-gold);
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+
+        .donate-box {
+            background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0) 100%);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 60px;
+            border-radius: 40px;
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .btn {
+            padding: 15px 35px;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            display: inline-block;
+            cursor: pointer;
+            border: none;
+        }
+
+        .btn-gold { background: var(--accent-gold); color: #000; }
+        .btn-gold:hover { background: #fff; transform: scale(1.05); }
+
+        /* Partnerët Section */
+        .partners {
+            padding: 60px 10%;
+            text-align: center;
+            background: rgba(0,0,0,0.3);
+        }
+        .partner-logos {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 30px;
+            opacity: 0.7;
+        }
+        .partner-logos span {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--text-gray);
+            border: 1px solid rgba(255,255,255,0.1);
+            padding: 10px 20px;
+            border-radius: 10px;
+        }
+
+        footer {
+            padding: 80px 10% 40px;
+            background: #050d0a;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-col h4 { color: var(--accent-gold); margin-bottom: 20px; }
+        .footer-col p { color: var(--text-gray); font-size: 0.9rem; }
+
+        @media (max-width: 900px) {
+            .hero h1 { font-size: 3rem; }
+            .stats-bar { grid-template-columns: repeat(2, 1fr); gap: 30px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .donate-box { flex-direction: column; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-glow"></div>
+
+    <nav>
+        <a href="#" class="logo">🐾 Safe Paws</a>
+        <div class="nav-links">
+            <a href="#about">Rreth Nesh</a>
+            <a href="#adopt">Adoptim</a>
+            <a href="#donate">Dhuroni</a>
+            <a href="#contact">Kontakt</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <p style="color: var(--accent-gold); letter-spacing: 4px; font-weight: 600;">FOUNDATION 2026</p>
+            <h1>Zëri i tyre, <span>Misioni</span> ynë.</h1>
+            <p style="color: #fff; font-style: italic; margin-bottom: 10px; font-size: 1.1rem; border-left: 3px solid var(--accent-gold); padding-left: 15px;">
+                "Dashuria nuk njeh rracë, ajo njeh vetëm rrahje zemre."
+            </p>
+            <p style="color: var(--text-gray); font-size: 1.2rem; margin-bottom: 30px;">
+                Ne jemi një OJF e dedikuar për shpëtimin, rehabilitimin dhe gjetjen e një shtëpie të përhershme për çdo shpirt të braktisur në Shqipëri.
+            </p>
+            <div style="display: flex; gap: 20px; align-items: center;">
+                <a href="#adopt" class="btn btn-gold">Shiko Kafshët</a>
+                <button onclick="falenderimVullnetar()" class="btn" style="border: 1px solid #fff; color: #fff; background: transparent;">Bëhu Vullnetar</button>
+            </div>
+            <p id="msg-vullnetar" style="margin-top: 20px; color: var(--accent-gold); font-weight: 600; display: none;"></p>
+        </div>
+    </header>
+
+    <div class="stats-bar">
+        <div class="stat-item"><h2>1200+</h2><p>Shpëtime</p></div>
+        <div class="stat-item"><h2>850+</h2><p>Adoptime</p></div>
+        <div class="stat-item"><h2>15</h2><p>Qytete</p></div>
+        <div class="stat-item"><h2>200+</h2><p>Vullnetarë</p></div>
+    </div>
+
+    <section id="about" class="section-padding" style="background: rgba(255,255,255,0.02);">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 40px;">
+            <div style="padding: 40px; border-left: 4px solid #ff4d4d; background: var(--card-bg); border-radius: 0 20px 20px 0;">
+                <h3 style="color: #ff4d4d; font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 15px;">Problemi</h3>
+                <p style="color: var(--text-gray); line-height: 1.6;">Mijëra kafshë në rrugët tona përballen me urinë dhe dhunën. Braktisja kërkon vëmendje imediate.</p>
+            </div>
+            <div style="padding: 40px; border-left: 4px solid var(--accent-gold); background: var(--card-bg); border-radius: 0 20px 20px 0;">
+                <h3 style="color: var(--accent-gold); font-family: 'Playfair Display', serif; font-size: 2rem; margin-bottom: 15px;">Zgjidhja Jonë</h3>
+                <p style="color: var(--text-gray); line-height: 1.6;">Shpëtim emergjent, sterilizim dhe edukim për një Shqipëri ku çdo putër ka një shtëpi.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="adopt" class="section-padding">
+        <div class="title-center">
+            <h2>Gjej shokun tënd të jetës</h2>
+            <p style="color: var(--text-gray);">Këto shpirtra presin për një mundësi të dytë.</p>
+        </div>
+        <div class="pet-grid">
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1537151608828-ea2b11777ee8?q=80&w=600" class="pet-img">
+                <div class="pet-info">
+                    <span class="pet-tag">2 Vjeç • Mashkull</span>
+                    <h3>Bobi</h3>
+                    <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 20px;">I shpëtuar në Tiranë. Bobi është besnik dhe i adhuron fëmijët.</p>
+                    <button onclick="alert('Faleminderit për interesin! Do ju kontaktojmë për Bobin.')" class="btn btn-gold" style="width: 100%;">Adopto Bobin</button>
+                </div>
+            </div>
+            <div class="pet-card">
+                <img src="https://images.unsplash.com/photo-1514888286974-6c03e2ca1dba?q=80&w=600" class="pet-img">
+                <div class="pet-info">
+                    <span class="pet-tag">6 Muaj • Femër</span>
+                    <h3>Luna</h3>
+                    <p style="color: var(--text-gray); font-size: 0.9rem; margin-bottom: 20px;">Një mace e ëmbël që kërkon një kënd të ngrohtë.</p>
+                    <button onclick="alert('Faleminderit për interesin! Do ju kontaktojmë për Lunën.')" class="btn btn-gold" style="width: 100%;">Adopto Lunën</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="donate" class="section-padding" style="background: rgba(0,0,0,0.2);">
+        <div class="donate-box">
+            <div style="flex: 1;">
+                <h2 style="font-family: 'Playfair Display', serif; font-size: 3rem; margin-bottom: 20px;">Çdo qindarkë <span>shpëton</span> një jetë.</h2>
+                <p style="color: var(--text-gray); margin-bottom: 30px;">Donacionet tuaja shkojnë direkt për ushqim dhe ndërhyrje mjekësore.</p>
+                <div style="display: flex; gap: 15px;">
+                    <div style="padding: 15px 25px; border: 1px solid var(--accent-gold); border-radius: 10px; color: var(--accent-gold);">5€</div>
+                    <div style="padding: 15px 25px; border: 1px solid var(--accent-gold); border-radius: 10px; color: var(--accent-gold);">20€</div>
+                    <div style="padding: 15px 25px; border: 1px solid var(--accent-gold); border-radius: 10px; color: var(--accent-gold);">50€</div>
+                </div>
+                <br><br>
+                <button class="btn btn-gold" onclick="falenderimDonacioni()">Dhuroni me PayPal / Kartë</button>
+                <p id="msg-donacion" style="margin-top: 20px; color: #fff; font-weight: bold; display: none;"></p>
+            </div>
+            <div style="flex: 1;">
+                <img src="https://images.unsplash.com/photo-1532629345422-7515f3d16bb8?q=80&w=800" style="width:100%; border-radius: 20px;">
+            </div>
+        </div>
+    </section>
+
+    <section class="partners">
+        <h4 style="color: var(--accent-gold); text-transform: uppercase; letter-spacing: 2px;">Partnerët tanë Bashkëpunues</h4>
+        <div class="partner-logos">
+            <span>🐾 Ministria e Mjedisit</span>
+            <span>🏥 Veterinarët e Bashkuar</span>
+            <span>🐶 Happy Tail Albania</span>
+            <span>🌍 EcoWorld NGO</span>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-col">
+                <a href="#" class="logo" style="margin-bottom: 20px;">🐾 Safe Paws</a>
+                <p>Organizata kryesore në Shqipëri për mbrojtjen e kafshëve.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Kontakt</h4>
+                <p>📍 Tiranë, Shqipëri</p>
+                <p>📧 info@safepaws.al</p>
+            </div>
+        </div>
+        <div style="text-align: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 30px;">
+            <p style="font-size: 0.8rem; color: #555;">Gjimnazi "Qemal Stafa" • Klasa 10-B • Grupi Nr.3 • 2026</p>
+        </div>
+    </footer>
+
+    <script>
+        function falenderimVullnetar() {
+            const msg = document.getElementById('msg-vullnetar');
+            msg.style.display = 'block';
+            msg.innerHTML = "✨ Faleminderit që dëshironi të bëheni heroi i tyre! Ne do t'ju kontaktojmë shumë shpejt me detajet e rregjistrimit.";
+        }
+
+        function falenderimDonacioni() {
+            const msg = document.getElementById('msg-donacion');
+            msg.style.display = 'block';
+            msg.innerHTML = "🙏 Faleminderit për kontributin tuaj bujar! Çdo cent do të shkojë për mirëqenien e tyre.";
+            alert("Faleminderit për donacionin!");
+        }
+    </script>
+
+</body>
+</html>
